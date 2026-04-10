@@ -101,13 +101,17 @@ export default function ApocryphaClient({
             A compendium of gods, cosmic entities, and divine beings from across all fiction —
             literature, film, games, and mythology.
           </p>
-          <div className="flex justify-center gap-8 mt-6 mb-2">
-            <Link href="/timeline" className="text-xs font-mono uppercase tracking-widest text-parchment-muted hover:text-divine transition-colors border-b border-transparent hover:border-divine/40 pb-0.5">
-              Divine Timeline
-            </Link>
-            <Link href="/rankings" className="text-xs font-mono uppercase tracking-widest text-parchment-muted hover:text-divine transition-colors border-b border-transparent hover:border-divine/40 pb-0.5">
-              Power Rankings
-            </Link>
+          <div className="flex flex-wrap justify-center gap-6 mt-6 mb-2">
+            {[
+              { href: '/timeline',   label: 'Divine Timeline' },
+              { href: '/rankings',   label: 'Power Rankings' },
+              { href: '/contrast',   label: 'Then & Now' },
+              { href: '/archetypes', label: 'Archetypes' },
+            ].map(({ href, label }) => (
+              <Link key={href} href={href} className="text-xs font-mono uppercase tracking-widest text-parchment-muted hover:text-divine transition-colors border-b border-transparent hover:border-divine/40 pb-0.5">
+                {label}
+              </Link>
+            ))}
           </div>
           <div className="divider-divine mt-6 mx-auto max-w-md" />
         </header>
