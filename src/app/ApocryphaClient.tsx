@@ -98,9 +98,12 @@ export default function ApocryphaClient({
             A compendium of gods, cosmic entities, and divine beings from across all fiction —
             literature, film, games, and mythology.
           </p>
-          <div className="flex justify-center gap-6 mt-6 mb-2">
+          <div className="flex justify-center gap-8 mt-6 mb-2">
             <Link href="/timeline" className="text-xs font-mono uppercase tracking-widest text-parchment-muted hover:text-divine transition-colors border-b border-transparent hover:border-divine/40 pb-0.5">
-              The Divine Timeline →
+              Divine Timeline
+            </Link>
+            <Link href="/rankings" className="text-xs font-mono uppercase tracking-widest text-parchment-muted hover:text-divine transition-colors border-b border-transparent hover:border-divine/40 pb-0.5">
+              Power Rankings
             </Link>
           </div>
           <div className="divider-divine mt-6 mx-auto max-w-md" />
