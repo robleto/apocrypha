@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import Link from 'next/link';
 import type { Deity, FilterState } from '@/lib/types';
 import { TIER_GROUPS } from '@/lib/types';
 import StarField from '@/components/StarField';
@@ -97,7 +98,12 @@ export default function ApocryphaClient({
             A compendium of gods, cosmic entities, and divine beings from across all fiction —
             literature, film, games, and mythology.
           </p>
-          <div className="divider-divine mt-8 mx-auto max-w-md" />
+          <div className="flex justify-center gap-6 mt-6 mb-2">
+            <Link href="/timeline" className="text-xs font-mono uppercase tracking-widest text-parchment-muted hover:text-divine transition-colors border-b border-transparent hover:border-divine/40 pb-0.5">
+              The Divine Timeline →
+            </Link>
+          </div>
+          <div className="divider-divine mt-6 mx-auto max-w-md" />
         </header>
 
         {/* Filters */}
