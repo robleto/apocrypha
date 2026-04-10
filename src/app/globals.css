@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Cormorant+Garant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-void-950 text-parchment font-body;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-divine/30 text-divine-light;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-void-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-void-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-parchment-muted;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Cinzel', serif;
+  }
+
+  .font-body {
+    font-family: 'Cormorant Garant', Georgia, serif;
+  }
+
+  /* Alignment border utilities */
+  .border-alignment-good {
+    @apply border-divine;
+  }
+  .border-alignment-evil {
+    @apply border-infernal-light;
+  }
+  .border-alignment-neutral {
+    @apply border-ethereal-light;
+  }
+  .border-alignment-ambiguous {
+    @apply border-arcane-light;
+  }
+  .border-alignment-unknown {
+    @apply border-parchment-muted;
+  }
+
+  /* Glow utilities */
+  .glow-good {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.25), 0 0 60px rgba(212, 175, 55, 0.08);
+  }
+  .glow-evil {
+    box-shadow: 0 0 20px rgba(192, 57, 43, 0.25), 0 0 60px rgba(192, 57, 43, 0.08);
+  }
+  .glow-neutral {
+    box-shadow: 0 0 20px rgba(59, 130, 196, 0.2), 0 0 60px rgba(59, 130, 196, 0.06);
+  }
+  .glow-ambiguous {
+    box-shadow: 0 0 20px rgba(147, 51, 234, 0.2), 0 0 60px rgba(147, 51, 234, 0.06);
+  }
+  .glow-unknown {
+    box-shadow: 0 0 20px rgba(139, 125, 107, 0.15), 0 0 60px rgba(139, 125, 107, 0.05);
+  }
+
+  /* Card hover glow transition */
+  .deity-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .deity-card:hover {
+    transform: translateY(-3px);
+  }
+
+  /* Modal backdrop */
+  .modal-backdrop {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* Shimmer text effect for title */
+  .shimmer-text {
+    background: linear-gradient(
+      90deg,
+      #D4AF37 0%,
+      #F0D060 30%,
+      #FFE066 50%,
+      #F0D060 70%,
+      #D4AF37 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: textShimmer 4s linear infinite;
+  }
+
+  @keyframes textShimmer {
+    from { background-position: 200% center; }
+    to { background-position: -200% center; }
+  }
+
+  /* Divider line */
+  .divider-divine {
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.4), transparent);
+    height: 1px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}

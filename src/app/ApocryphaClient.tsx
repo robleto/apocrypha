@@ -1,0 +1,145 @@
+'use client';
+
+import { useState, useMemo } from 'react';
+import type { Deity, FilterState } from '@/lib/types';
+import { TIER_GROUPS } from '@/lib/types';
+import StarField from '@/components/StarField';
+import FilterBar from '@/components/FilterBar';
+import DeityCard from '@/components/DeityCard';
+import DeityModal from '@/components/DeityModal';
+
+const DEFAULT_FILTERS: FilterState = {
+  search: '',
+  alignment: '',
+  tierGroup: '',
+  franchise: '',
+  genre: '',
+  status: '',
+  sortBy: 'name',
+};
+
+const SORT_FNS: Record<FilterState['sortBy'], (a: Deity, b: Deity) => number> = {
+  name: (a, b) => a.name.localeCompare(b.name),
+  year: (a, b) => (a.yearIntroduced || '9999').localeCompare(b.yearIntroduced || '9999'),
+  franchise: (a, b) => a.franchise.localeCompare(b.franchise),
+  tier: (a, b) => a.tier.localeCompare(b.tier),
+};
+
+export default function ApocryphaClient({
+  deities,
+  franchises,
+  genres,
+}: {
+  deities: Deity[];
+  franchises: string[];
+  genres: string[];
+}) {
+  const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
+  const [selected, setSelected] = useState<Deity | null>(null);
+
+  const filtered = useMemo(() => {
+    let result = deities;
+    const q = filters.search.toLowerCase();
+
+    if (q) {
+      result = result.filter(
+        d =>
+          d.name.toLowerCase().includes(q) ||
+          d.franchise.toLowerCase().includes(q) ||
+          d.domain.toLowerCase().includes(q) ||
+          d.aliases.toLowerCase().includes(q) ||
+          d.tags.some(t => t.toLowerCase().includes(q))
+      );
+    }
+
+    if (filters.alignment) {
+      result = result.filter(d => d.alignmentNorm === filters.alignment);
+    }
+
+    if (filters.tierGroup) {
+      const tiers = TIER_GROUPS[filters.tierGroup] ?? [];
+      result = result.filter(d => tiers.includes(d.tier));
+    }
+
+    if (filters.franchise) {
+      result = result.filter(d => d.franchise === filters.franchise);
+    }
+
+    if (filters.genre) {
+      result = result.filter(d => d.primaryGenre === filters.genre);
+    }
+
+    if (filters.status) {
+      result = result.filter(d => d.statusNorm === filters.status);
+    }
+
+    return [...result].sort(SORT_FNS[filters.sortBy]);
+  }, [deities, filters]);
+
+  const handleFilterChange = (partial: Partial<FilterState>) => {
+    setFilters(prev => ({ ...prev, ...partial }));
+  };
+
+  return (
+    <div className="relative min-h-screen bg-void-gradient">
+      <StarField />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Header */}
+        <header className="text-center mb-12">
+          <p className="text-xs uppercase tracking-[0.3em] text-parchment-muted font-mono mb-4">
+            The Archive of Fictional Deities
+          </p>
+          <h1 className="font-display text-5xl sm:text-7xl shimmer-text mb-4 leading-none">
+            The Apocrypha
+          </h1>
+          <p className="text-parchment-dark font-body text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
+            A compendium of gods, cosmic entities, and divine beings from across all fiction —
+            literature, film, games, and mythology.
+          </p>
+          <div className="divider-divine mt-8 mx-auto max-w-md" />
+        </header>
+
+        {/* Filters */}
+        <FilterBar
+          filters={filters}
+          onFilterChange={handleFilterChange}
+          franchises={franchises}
+          genres={genres}
+          totalCount={deities.length}
+          filteredCount={filtered.length}
+        />
+
+        {/* Grid */}
+        {filtered.length === 0 ? (
+          <div className="text-center py-24">
+            <p className="text-parchment-muted font-body text-xl italic">
+              No entities match your search.
+            </p>
+            <button
+              onClick={() => setFilters(DEFAULT_FILTERS)}
+              className="mt-4 text-sm text-divine hover:text-divine-light transition-colors font-mono"
+            >
+              Clear all filters
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            {filtered.map(deity => (
+              <DeityCard
+                key={deity.slug}
+                deity={deity}
+                onClick={() => setSelected(deity)}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Modal */}
+      {selected && (
+        <DeityModal deity={selected} onClose={() => setSelected(null)} />
+      )}
+    </div>
+  );
+}
