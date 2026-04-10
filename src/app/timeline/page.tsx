@@ -115,7 +115,7 @@ export default function TimelinePage() {
             {
               era: '2000s–2020s',
               label: 'The Franchise Era',
-              body: 'Volume explodes. God of War, FFXIV, Dark Souls, Marvel. The dominant arc: gods must be killed for humans to be free. Church attendance in the West declines.',
+              body: 'Volume explodes. God of War, FFXIV, Dark Souls, Marvel. The dominant arc: gods must be killed for humans to be free.',
               color: 'border-ethereal/40 text-ethereal-light',
             },
           ].map(({ era, label, body, color }) => (
