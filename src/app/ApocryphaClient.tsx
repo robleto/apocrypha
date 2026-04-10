@@ -8,6 +8,7 @@ import StarField from '@/components/StarField';
 import FilterBar from '@/components/FilterBar';
 import DeityCard from '@/components/DeityCard';
 import DeityModal from '@/components/DeityModal';
+import FeaturedDeity from '@/components/FeaturedDeity';
 
 const DEFAULT_FILTERS: FilterState = {
   search: '',
@@ -30,10 +31,12 @@ export default function ApocryphaClient({
   deities,
   franchises,
   genres,
+  featuredPool,
 }: {
   deities: Deity[];
   franchises: string[];
   genres: string[];
+  featuredPool: Deity[];
 }) {
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
   const [selected, setSelected] = useState<Deity | null>(null);
@@ -108,6 +111,9 @@ export default function ApocryphaClient({
           </div>
           <div className="divider-divine mt-6 mx-auto max-w-md" />
         </header>
+
+        {/* Featured */}
+        <FeaturedDeity pool={featuredPool} />
 
         {/* Filters */}
         <FilterBar
