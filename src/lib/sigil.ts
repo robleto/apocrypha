@@ -14,16 +14,6 @@ export function seededRng(seed: string) {
   };
 }
 
-// Tier → number of star points
-export function tierPoints(tier: string): number {
-  if (['Supreme God', 'Outer God'].includes(tier)) return 9;
-  if (['Elder God', 'Great Old One'].includes(tier)) return 8;
-  if (['Cosmic Entity', 'Primordial'].includes(tier)) return 7;
-  if (['God', 'Goddess', 'God (Paired)'].includes(tier)) return 6;
-  if (['Demon God', 'Fallen God', 'Demigod'].includes(tier)) return 5;
-  return 4;
-}
-
 export const SIGIL_COLOR: Record<string, string> = {
   Good:      '#D4AF37',
   Evil:      '#C0392B',
@@ -31,15 +21,6 @@ export const SIGIL_COLOR: Record<string, string> = {
   Ambiguous: '#9333EA',
   Unknown:   '#8B7D6B',
 };
-
-// Domain → center mark style
-export function domainCenterStyle(domain: string): 'cross' | 'ring' | 'dot' | 'radiate' {
-  const d = domain.toLowerCase();
-  if (['war', 'destruction', 'fire', 'chaos', 'violence', 'battle'].some(k => d.includes(k))) return 'cross';
-  if (['void', 'death', 'ocean', 'dreams', 'madness', 'abyss', 'dark'].some(k => d.includes(k))) return 'ring';
-  if (['creation', 'light', 'life', 'knowledge', 'wisdom', 'order'].some(k => d.includes(k))) return 'radiate';
-  return 'dot';
-}
 
 // Star polygon points string
 export function starPoints(
@@ -69,7 +50,6 @@ export function polygonPoints(
   return pts.join(' ');
 }
 
-// Scattered dot positions (deterministic from seed)
 export interface SigilDot { x: number; y: number; r: number }
 
 export function scatteredDots(seed: string, n: number, minR: number, maxR: number, cx: number, cy: number): SigilDot[] {
@@ -96,14 +76,22 @@ export interface SigilConfig {
   hasDoubleRing: boolean;
 }
 
+// Sigils are pure identity marks — unique crests for each deity.
+// Only alignment color carries meaning. Everything else is seeded variation.
 export function buildSigilConfig(deity: Deity): SigilConfig {
   const rng = seededRng(deity.slug);
   const color = SIGIL_COLOR[deity.alignmentNorm] ?? SIGIL_COLOR.Unknown;
-  const points = tierPoints(deity.tier);
-  const centerStyle = domainCenterStyle(deity.domain);
-  const dots = scatteredDots(deity.slug, 4 + (points - 4), 20, 30, 50, 50);
-  const innerRotation = (rng() - 0.5) * 0.4; // slight random rotation on inner polygon
-  const hasDoubleRing = points >= 7; // cosmic+ tier gets double ring
+
+  // All shape variation comes from the seed — no data encoding
+  const pointsChoice = [4, 5, 6, 6, 7, 8];
+  const points = pointsChoice[Math.floor(rng() * pointsChoice.length)];
+
+  const centerStyles: SigilConfig['centerStyle'][] = ['cross', 'ring', 'dot', 'radiate'];
+  const centerStyle = centerStyles[Math.floor(rng() * centerStyles.length)];
+
+  const dots = scatteredDots(deity.slug, 3 + Math.floor(rng() * 4), 20, 30, 50, 50);
+  const innerRotation = (rng() - 0.5) * 0.8;
+  const hasDoubleRing = rng() > 0.55;
 
   return { color, points, centerStyle, dots, innerRotation, hasDoubleRing };
 }
