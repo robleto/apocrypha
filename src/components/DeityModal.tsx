@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
 import type { Deity } from '@/lib/types';
+import DeitySignil from './DeitySignil';
 
 const ALIGNMENT_COLOR: Record<string, string> = {
   Good: 'text-divine',
@@ -20,13 +21,8 @@ const ALIGNMENT_BORDER: Record<string, string> = {
   Unknown: 'border-parchment-muted/20',
 };
 
-const ALIGNMENT_TOP: Record<string, string> = {
-  Good: 'from-divine/30 via-divine/5 to-transparent',
-  Evil: 'from-infernal-light/20 via-infernal/5 to-transparent',
-  Neutral: 'from-ethereal-light/20 via-ethereal/5 to-transparent',
-  Ambiguous: 'from-arcane-light/20 via-arcane/5 to-transparent',
-  Unknown: 'from-parchment-muted/10 to-transparent',
-};
+// ALIGNMENT_TOP gradient removed — alignment color is carried by border and tier badge only.
+// Decorative top-gradient was redundant and diluted the signal.
 
 const STATUS_STYLE: Record<string, string> = {
   Active: 'text-emerald-400 bg-emerald-900/30 border-emerald-700/30',
@@ -70,9 +66,6 @@ export default function DeityModal({ deity, onClose }: { deity: Deity; onClose: 
       <div
         className={`relative w-full max-w-2xl bg-void-900 border ${ALIGNMENT_BORDER[alignment]} rounded-xl shadow-2xl my-4 overflow-hidden`}
       >
-        {/* Top accent gradient */}
-        <div className={`absolute top-0 left-0 right-0 h-32 bg-gradient-to-b ${ALIGNMENT_TOP[alignment]} pointer-events-none`} />
-
         {/* Close button */}
         <button
           onClick={onClose}
@@ -83,6 +76,11 @@ export default function DeityModal({ deity, onClose }: { deity: Deity; onClose: 
         </button>
 
         <div className="relative p-6 sm:p-8">
+          {/* Sigil */}
+          <div className="flex justify-center mb-6">
+            <DeitySignil deity={deity} size={96} />
+          </div>
+
           {/* Tier + Franchise header */}
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className={`text-xs font-mono px-2.5 py-1 rounded border ${ALIGNMENT_BORDER[alignment]} ${ALIGNMENT_COLOR[alignment]} bg-void-800/60`}>
@@ -95,7 +93,8 @@ export default function DeityModal({ deity, onClose }: { deity: Deity; onClose: 
           </div>
 
           {/* Name */}
-          <h2 className="font-display text-3xl sm:text-4xl text-parchment-light mb-2 leading-tight">
+          {/* Name — alignment color here is the primary identity signal in the modal */}
+          <h2 className={`font-display text-3xl sm:text-4xl mb-2 leading-tight ${ALIGNMENT_COLOR[alignment]}`}>
             {deity.name}
           </h2>
 

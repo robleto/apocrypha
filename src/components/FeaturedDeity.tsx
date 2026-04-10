@@ -4,43 +4,30 @@ import { useState, useEffect } from 'react';
 import type { Deity } from '@/lib/types';
 import DeityModal from './DeityModal';
 
+// Only border and label carry alignment color — bg gradient removed (decorative, not signal).
+// Glow removed — the border is sufficient as a structural frame.
 const ALIGNMENT_STYLES: Record<string, {
-  border: string; glow: string; label: string; accent: string; bg: string;
+  border: string; label: string;
 }> = {
   Good: {
     border: 'border-divine/40',
-    glow: 'shadow-divine',
     label: 'text-divine',
-    accent: '#D4AF37',
-    bg: 'from-divine/10 via-void-900/60 to-transparent',
   },
   Evil: {
     border: 'border-infernal/40',
-    glow: 'shadow-infernal',
     label: 'text-infernal-light',
-    accent: '#C0392B',
-    bg: 'from-infernal/15 via-void-900/60 to-transparent',
   },
   Neutral: {
     border: 'border-ethereal/40',
-    glow: 'shadow-ethereal',
     label: 'text-ethereal-light',
-    accent: '#3B82C4',
-    bg: 'from-ethereal/10 via-void-900/60 to-transparent',
   },
   Ambiguous: {
     border: 'border-arcane/40',
-    glow: 'shadow-arcane',
     label: 'text-arcane-light',
-    accent: '#9333EA',
-    bg: 'from-arcane/10 via-void-900/60 to-transparent',
   },
   Unknown: {
     border: 'border-parchment-muted/20',
-    glow: '',
     label: 'text-parchment-muted',
-    accent: '#8B7D6B',
-    bg: 'from-parchment-muted/8 via-void-900/60 to-transparent',
   },
 };
 
@@ -65,9 +52,8 @@ export default function FeaturedDeity({ pool }: { pool: Deity[] }) {
 
   return (
     <>
-      <div className={`relative mb-10 rounded-xl border ${styles.border} overflow-hidden`}>
-        {/* Background gradient */}
-        <div className={`absolute inset-0 bg-gradient-to-br ${styles.bg} pointer-events-none`} />
+      {/* Border carries the alignment signal — no background gradient */}
+      <div className={`relative mb-10 rounded-xl border ${styles.border} bg-void-900/60 overflow-hidden`}>
 
         <div className="relative p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4 flex-wrap">

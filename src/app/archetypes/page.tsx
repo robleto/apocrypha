@@ -7,14 +7,15 @@ export const metadata = {
   description: 'The five recurring shapes of fictional godhood — and the modern anxieties behind each.',
 };
 
+// Color rule: archetype name gets alignment-adjacent color as identity signal.
+// Glyph, border, and blockquote are all neutral void — color only on the name.
 interface Archetype {
   name: string;
   glyph: string;
   definition: string;
   anxiety: string;
-  color: string;
-  borderColor: string;
-  slugs: string[]; // names to match from the archive
+  nameColor: string; // alignment color applied to name only
+  slugs: string[];
 }
 
 const ARCHETYPES: Archetype[] = [
@@ -23,8 +24,7 @@ const ARCHETYPES: Archetype[] = [
     glyph: '◉',
     definition: 'Cosmic hunger given form. Not evil by intent — simply vast, and indifferent to whether you survive the encounter. Existence itself is the threat.',
     anxiety: 'The universe doesn\'t care about us. We are not the point.',
-    color: 'text-infernal-light',
-    borderColor: 'border-infernal/40',
+    nameColor: 'text-infernal-light',
     slugs: ['cthulhu', 'galactus', 'azathoth', 'yog-sothoth', 'shub-niggurath', 'the-great-devourer', 'amatsu-mikaboshi'],
   },
   {
@@ -32,8 +32,7 @@ const ARCHETYPES: Archetype[] = [
     glyph: '○',
     definition: 'Built everything, then left. The universe runs on their design but they offer no guidance, no intervention, no answer to prayer. Worship is a message with no recipient.',
     anxiety: 'We were made and then abandoned. The silence is the answer.',
-    color: 'text-divine',
-    borderColor: 'border-divine/40',
+    nameColor: 'text-divine',
     slugs: ['eru-ilvatar', 'the-one-above-all', 'the-presence', 'the-beyond-realm-entity', 'atum', 'the-beyond-realm'],
   },
   {
@@ -41,8 +40,7 @@ const ARCHETYPES: Archetype[] = [
     glyph: '◈',
     definition: 'Power used to subjugate rather than protect. Must be overthrown for humanity to flourish. Their divinity is the obstacle — killing them is the act of liberation.',
     anxiety: 'Authority is not legitimate. Power exists to be challenged.',
-    color: 'text-arcane-light',
-    borderColor: 'border-arcane/40',
+    nameColor: 'text-arcane-light',
     slugs: ['yaldabaoth', 'chakravartin', 'zeus-god-of-war', 'nayru', 'the-idea-of-evil', 'bhunivelze', 'deus-xenogears'],
   },
   {
@@ -50,8 +48,7 @@ const ARCHETYPES: Archetype[] = [
     glyph: '◌',
     definition: 'Once worshipped. Now fading — diminished by disbelief, wounded by history, reduced to survival. Their power was always contingent on being remembered.',
     anxiety: 'Belief is the only thing that makes anything real. Lose it and even gods dissolve.',
-    color: 'text-ethereal-light',
-    borderColor: 'border-ethereal/40',
+    nameColor: 'text-ethereal-light',
     slugs: ['mr-wednesday', 'anansi', 'baldur-god-of-war', 'hades-supergiant', 'the-old-gods-discworld'],
   },
   {
@@ -59,8 +56,7 @@ const ARCHETYPES: Archetype[] = [
     glyph: '◎',
     definition: 'Neither good nor evil — a necessary disruption. Operates at the edges of divine order, exposing its rigidity. The chaos they cause reveals what order was hiding.',
     anxiety: 'Structure lies. The most honest force in any system is the one that breaks it.',
-    color: 'text-parchment',
-    borderColor: 'border-parchment-muted/30',
+    nameColor: 'text-parchment',
     slugs: ['loki-marvel', 'anansi', 'discord', 'coyote', 'hermes'],
   },
 ];
@@ -104,17 +100,17 @@ export default function ArchetypesPage() {
           {ARCHETYPES.map((archetype) => {
             const examples = findExamples(deities, archetype.slugs);
             return (
-              <div key={archetype.name} className={`border ${archetype.borderColor} rounded-xl bg-void-900/60 overflow-hidden`}>
+            <div key={archetype.name} className="border border-void-700/40 rounded-xl bg-void-900/60 overflow-hidden">
                 <div className="p-6 sm:p-8">
                   <div className="flex items-start gap-5">
-                    {/* Glyph */}
-                    <span className={`font-mono text-3xl shrink-0 mt-1 ${archetype.color}`}>
+                    {/* Glyph — neutral, structural role only */}
+                    <span className="font-mono text-3xl shrink-0 mt-1 text-parchment-muted">
                       {archetype.glyph}
                     </span>
 
                     <div className="flex-1 min-w-0">
-                      {/* Name */}
-                      <h2 className={`font-display text-2xl sm:text-3xl mb-3 ${archetype.color}`}>
+                      {/* Name — alignment-adjacent color is the one signal per component */}
+                      <h2 className={`font-display text-2xl sm:text-3xl mb-3 ${archetype.nameColor}`}>
                         {archetype.name}
                       </h2>
 
@@ -135,7 +131,8 @@ export default function ArchetypesPage() {
                                 key={d.slug}
                                 className="bg-void-800/60 border border-void-600/40 rounded-lg px-3 py-2"
                               >
-                                <p className={`font-display text-sm ${archetype.color}`}>{d.name}</p>
+                                {/* Example deity names inherit the archetype name color for cohesion */}
+                                <p className={`font-display text-sm ${archetype.nameColor}`}>{d.name}</p>
                                 <p className="font-body text-xs text-parchment-muted italic">{d.franchise}</p>
                               </div>
                             ))}
@@ -143,9 +140,9 @@ export default function ArchetypesPage() {
                         </div>
                       )}
 
-                      {/* The anxiety */}
-                      <div className={`border-l-2 ${archetype.borderColor} pl-4`}>
-                        <p className={`font-body text-sm italic leading-relaxed ${archetype.color} opacity-80`}>
+                      {/* Anxiety — neutral blockquote, void border, parchment text */}
+                      <div className="border-l-2 border-void-600/60 pl-4">
+                        <p className="font-body text-sm italic leading-relaxed text-parchment-muted">
                           "{archetype.anxiety}"
                         </p>
                       </div>

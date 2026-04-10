@@ -108,7 +108,7 @@ export default function ApocryphaClient({
               { href: '/contrast',   label: 'Then & Now' },
               { href: '/archetypes', label: 'Archetypes' },
             ].map(({ href, label }) => (
-              <Link key={href} href={href} className="text-xs font-mono uppercase tracking-widest text-parchment-muted hover:text-divine transition-colors border-b border-transparent hover:border-divine/40 pb-0.5">
+              <Link key={href} href={href} className="text-xs font-mono uppercase tracking-widest text-parchment-muted hover:text-parchment transition-colors border-b border-transparent hover:border-parchment-muted/40 pb-0.5">
                 {label}
               </Link>
             ))}
@@ -137,7 +137,7 @@ export default function ApocryphaClient({
             </p>
             <button
               onClick={() => setFilters(DEFAULT_FILTERS)}
-              className="mt-4 text-sm text-divine hover:text-divine-light transition-colors font-mono"
+              className="mt-4 text-sm text-parchment-muted hover:text-parchment transition-colors font-mono"
             >
               Clear all filters
             </button>

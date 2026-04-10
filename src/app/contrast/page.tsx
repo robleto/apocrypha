@@ -114,10 +114,12 @@ const PAIRS: Pair[] = [
   },
 ];
 
+// Structural borders are uniform void — alignment colors appear only on the pantheon label text.
+// This preserves the identity signal without coloring the entire card frame.
 const PANTHEON_COLORS: Record<string, string> = {
-  Greek: 'border-ethereal/40 text-ethereal-light',
-  Norse:  'border-divine/40 text-divine',
-  Egyptian: 'border-arcane/40 text-arcane-light',
+  Greek: 'text-ethereal-light',
+  Norse:  'text-divine',
+  Egyptian: 'text-arcane-light',
 };
 
 export default function ContrastPage() {
@@ -149,9 +151,10 @@ export default function ContrastPage() {
 
         <div className="space-y-8">
           {PAIRS.map((pair) => {
-            const [borderClass, labelClass] = (PANTHEON_COLORS[pair.ancient.pantheon] ?? 'border-parchment-muted/20 text-parchment-muted').split(' ');
+            // labelClass = pantheon text color only; border is always uniform void
+          const labelClass = PANTHEON_COLORS[pair.ancient.pantheon] ?? 'text-parchment-muted';
             return (
-              <div key={pair.ancient.name} className={`border ${borderClass} rounded-xl overflow-hidden`}>
+              <div key={pair.ancient.name} className="border border-void-700/40 rounded-xl overflow-hidden">
                 <div className="grid grid-cols-1 sm:grid-cols-2">
 
                   {/* Ancient */}

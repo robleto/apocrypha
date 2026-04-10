@@ -1,4 +1,5 @@
 import type { Deity } from '@/lib/types';
+import DeitySignil from './DeitySignil';
 
 const ALIGNMENT_STYLES: Record<string, { border: string; glow: string; badge: string; dot: string }> = {
   Good: {
@@ -69,20 +70,10 @@ export default function DeityCard({
       className={`deity-card w-full text-left bg-void-900/80 border ${styles.border} ${styles.glow} rounded-lg p-5 cursor-pointer group relative overflow-hidden`}
       aria-label={`View ${deity.name}`}
     >
-      {/* Subtle alignment-tinted background */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-        style={{
-          background: alignment === 'Good'
-            ? 'radial-gradient(ellipse at top right, rgba(212,175,55,0.06) 0%, transparent 60%)'
-            : alignment === 'Evil'
-            ? 'radial-gradient(ellipse at top right, rgba(139,26,26,0.1) 0%, transparent 60%)'
-            : alignment === 'Neutral'
-            ? 'radial-gradient(ellipse at top right, rgba(30,58,95,0.08) 0%, transparent 60%)'
-            : alignment === 'Ambiguous'
-            ? 'radial-gradient(ellipse at top right, rgba(74,29,110,0.08) 0%, transparent 60%)'
-            : 'transparent'
-        }}
-      />
+      {/* Sigil */}
+      <div className="flex justify-center mb-3">
+        <DeitySignil deity={deity} size={64} />
+      </div>
 
       {/* Top row: tier + franchise */}
       <div className="flex items-start justify-between gap-2 mb-3">
