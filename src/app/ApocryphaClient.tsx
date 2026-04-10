@@ -4,11 +4,13 @@ import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import type { Deity, FilterState } from '@/lib/types';
 import { TIER_GROUPS } from '@/lib/types';
+import { usePantheon } from '@/hooks/usePantheon';
 import StarField from '@/components/StarField';
 import FilterBar from '@/components/FilterBar';
 import DeityCard from '@/components/DeityCard';
 import DeityModal from '@/components/DeityModal';
 import FeaturedDeity from '@/components/FeaturedDeity';
+import PantheonTray from '@/components/PantheonTray';
 
 const DEFAULT_FILTERS: FilterState = {
   search: '',
@@ -40,6 +42,7 @@ export default function ApocryphaClient({
 }) {
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
   const [selected, setSelected] = useState<Deity | null>(null);
+  const pantheon = usePantheon();
 
   const filtered = useMemo(() => {
     let result = deities;
@@ -143,12 +146,14 @@ export default function ApocryphaClient({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 pb-24">
             {filtered.map(deity => (
               <DeityCard
                 key={deity.slug}
                 deity={deity}
                 onClick={() => setSelected(deity)}
+                collected={pantheon.has(deity.slug)}
+                onToggleCollect={e => { e.stopPropagation(); pantheon.toggle(deity.slug); }}
               />
             ))}
           </div>
@@ -159,6 +164,13 @@ export default function ApocryphaClient({
       {selected && (
         <DeityModal deity={selected} onClose={() => setSelected(null)} />
       )}
+
+      {/* Pantheon tray */}
+      <PantheonTray
+        count={pantheon.count}
+        deities={deities.filter(d => pantheon.has(d.slug))}
+        onClear={pantheon.clear}
+      />
     </div>
   );
 }
