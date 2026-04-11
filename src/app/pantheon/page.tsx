@@ -1,12 +1,12 @@
 import { getDeities } from '@/lib/parseDeities';
-import PantheonReading from '@/components/PantheonReading';
+import PantheonBuilder from '@/components/PantheonBuilder';
 
 export const metadata = {
-  title: 'My Pantheon — The Apocrypha',
-  description: 'Your assembled gods. What they say about you.',
+  title: 'The Council of Twelve — The Apocrypha',
+  description: 'Fill twelve divine roles from the archive. Your choices will be read back to you.',
 };
 
 export default function PantheonPage() {
   const allDeities = getDeities();
-  return <PantheonReading allDeities={allDeities} />;
+  return <PantheonBuilder allDeities={allDeities} />;
 }

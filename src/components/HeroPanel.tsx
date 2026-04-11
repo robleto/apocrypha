@@ -41,26 +41,16 @@ export default function HeroPanel() {
             Collect your gods.
           </h2>
           <p className="font-body text-base text-parchment-dark leading-relaxed max-w-lg">
-            Every deity below can be claimed. Tap{' '}
-            <span
-              className="inline-flex items-center justify-center w-5 h-5 rounded-full font-mono text-xs align-middle mx-0.5"
-              style={{
-                border: '1px solid rgba(212,175,55,0.5)',
-                color: '#D4AF37',
-                background: 'rgba(20,16,30,0.9)',
-              }}
-            >
-              +
-            </span>
-            {' '}to add them to your council. Assemble up to twelve.
-            When you're ready,{' '}
+            The Greeks built their pantheon around twelve roles: War, Love, Death, Wisdom, and eight others.
+            Each seat is a question about what you need from the divine.{' '}
             <Link
               href="/pantheon"
               className="text-parchment border-b border-parchment-muted/30 hover:border-parchment-muted/70 transition-colors"
             >
-              your pantheon will be read back to you
+              Fill the Council of Twelve
             </Link>
-            {' '}— alignment, domain, the shape of what you value in a god.
+            {' '}from the archive — the classics, their modern reinventions, or something stranger.
+            Your choices will be read back to you.
           </p>
         </div>
 
@@ -70,9 +60,17 @@ export default function HeroPanel() {
               <span key={c} className="w-2.5 h-2.5 rounded-full opacity-70" style={{ background: c }} />
             ))}
           </div>
-          <p className="text-xs font-mono text-parchment-muted">
-            316 entities · 239 franchises
-          </p>
+          <Link
+            href="/pantheon"
+            className="text-xs font-mono uppercase tracking-widest px-3 py-1.5 rounded-lg transition-all"
+            style={{
+              background: 'rgba(212,175,55,0.10)',
+              border: '1px solid rgba(212,175,55,0.25)',
+              color: '#D4AF37',
+            }}
+          >
+            Build Your Council →
+          </Link>
         </div>
       </div>
 
