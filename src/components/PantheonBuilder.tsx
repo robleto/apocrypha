@@ -167,14 +167,14 @@ function SlotPicker({
         </p>
       )}
 
-      {/* Grid of picks */}
+      {/* Stacked list of picks */}
       <div className="overflow-y-auto flex-1 -mx-1">
         {displayed.length === 0 && (
           <p className="text-sm text-parchment-muted italic font-body text-center py-8">
             No matches. Try a different search.
           </p>
         )}
-        <div className="grid grid-cols-3 gap-2 px-1 pb-2">
+        <div className="flex flex-col gap-1.5 px-1 pb-2">
           {displayed.map(d => {
             const color = ALIGNMENT_HEX[d.alignmentNorm] ?? ALIGNMENT_HEX.Unknown;
             const isSelected = d.slug === currentSlug;
@@ -182,20 +182,33 @@ function SlotPicker({
               <button
                 key={d.slug}
                 onClick={() => onPick(d.slug)}
-                className="flex flex-col items-center gap-1 p-2 rounded-lg text-center transition-all hover:bg-void-700/50"
+                className="flex items-center gap-3 p-3 rounded-lg text-left w-full transition-all hover:bg-void-700/40"
                 style={{
-                  border: `1px solid ${isSelected ? color + '70' : color + '20'}`,
-                  background: isSelected ? color + '10' : 'rgba(12,8,18,0.6)',
+                  border: `1px solid ${isSelected ? color + '60' : color + '15'}`,
+                  background: isSelected ? color + '0d' : 'rgba(12,8,18,0.5)',
                 }}
-                title={`${d.name} — ${d.franchise}`}
               >
-                <DeitySignil deity={d} size={40} />
-                <p className="font-display text-xs text-parchment-light leading-tight line-clamp-2">
-                  {d.name}
-                </p>
-                <p className="text-xs text-parchment-muted/60 font-mono leading-tight line-clamp-1">
-                  {d.franchise}
-                </p>
+                <div className="shrink-0">
+                  <DeitySignil deity={d} size={44} />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-baseline gap-2 mb-0.5">
+                    <p className="font-display text-sm text-parchment-light leading-tight truncate">
+                      {d.name}
+                    </p>
+                    {isSelected && (
+                      <span className="text-xs font-mono shrink-0" style={{ color }}>✓</span>
+                    )}
+                  </div>
+                  <p className="text-xs font-mono truncate" style={{ color: color + '80' }}>
+                    {d.franchise}
+                  </p>
+                  {d.description && (
+                    <p className="text-xs text-parchment-muted/70 font-body leading-snug mt-1 line-clamp-2">
+                      {d.description}
+                    </p>
+                  )}
+                </div>
               </button>
             );
           })}
@@ -342,7 +355,7 @@ export default function PantheonBuilder({ allDeities }: { allDeities: Deity[] })
           {/* Picker panel — appears when a slot is selected */}
           <div className="lg:col-span-2">
             {activeSeat ? (
-              <div className="sticky top-6 bg-void-900/80 border border-void-700/50 rounded-xl p-5 h-[520px] flex flex-col"
+              <div className="sticky top-6 bg-void-900/80 border border-void-700/50 rounded-xl p-5 h-[600px] flex flex-col"
                 style={{ borderColor: activeSeat.accent + '30' }}>
                 <SlotPicker
                   seat={activeSeat}
