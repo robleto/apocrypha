@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import Link from 'next/link';
 import { getDeities } from '@/lib/parseDeities';
 import VersusPicker from '@/components/VersusPicker';
@@ -62,7 +63,17 @@ export default function VersusLandingPage() {
 
         <div className="divider-divine mb-10 max-w-sm" />
 
-        <VersusPicker deities={picker} />
+        <Suspense
+          fallback={
+            <div className="rounded-xl border border-void-700/40 bg-void-900/40 p-6 text-center">
+              <p className="font-body italic text-parchment-muted text-sm">
+                Loading the picker…
+              </p>
+            </div>
+          }
+        >
+          <VersusPicker deities={picker} />
+        </Suspense>
 
         {validSeeds.length > 0 && (
           <div className="mt-14">
