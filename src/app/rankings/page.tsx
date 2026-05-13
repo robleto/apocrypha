@@ -24,14 +24,14 @@ export default function RankingsPage() {
 
         <header className="mb-4">
           <p className="text-xs uppercase tracking-[0.3em] text-parchment-muted font-mono mb-3">
-            The Question Everyone Asks
+            Power Rankings
           </p>
           <h1 className="font-display text-4xl sm:text-5xl text-parchment-light mb-5 leading-tight">
-            Power Rankings
+            Who would actually win?
           </h1>
           <p className="text-parchment-dark font-body text-lg max-w-2xl leading-relaxed">
-            Two scores. One for cultural weight — how many people know the name.
-            One for raw power — who wins the fight. They don't always agree.
+            Two scores per deity. One for cultural weight — how many people know the name.
+            One for raw power — who wins the fight. The interesting part is where they disagree.
           </p>
         </header>
 
