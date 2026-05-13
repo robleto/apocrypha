@@ -142,8 +142,8 @@ function buildOverallVerdict(readings: SeatReading[]): string {
   if (evilCount >= 4) {
     return `${evilCount} evil gods. You're not looking for comfort from the divine — you're acknowledging what power actually looks like.`;
   }
-  if (cosmicCount >= 5) {
-    return `${cosmicCount} cosmic entities. Your gods don't know you exist. That's a theology of scale — the universe is real, you are incidental.`;
+  if (cosmicCount >= 4) {
+    return `${cosmicCount} cosmic entities. Your gods don't know you exist. That's not nihilism — it's the modern condition. You chose accuracy over comfort.`;
   }
   if (mortalCount >= 3) {
     return `${mortalCount} ascended mortals and demigods. You don't want gods born to it — you want gods who earned it.`;
@@ -151,16 +151,16 @@ function buildOverallVerdict(readings: SeatReading[]): string {
   if (goodCount >= 5) {
     return `${goodCount} good-aligned gods. You still believe the divine can be on your side. That's not naive — it's a choice.`;
   }
-  return `Your pantheon is mixed — aligned, neutral, cosmic, fallen. You're not looking for coherence. You're looking for coverage.`;
+  return `Your pantheon is mixed — intimate and cosmic, living and dead. That's an honest theology. You're not pretending the divine is simple.`;
 }
 
 const CLOSING_LINES = [
   'Every pantheon is a mirror. This one is yours.',
-  'The gods you choose are the fears you\'ve named.',
-  'You built this. Now live in it.',
-  'The Apocrypha notes your assembly without judgment.',
-  'These gods won\'t save you. But they\'ll make for better company than nothing.',
+  'The question was never which gods are real. It was which ones know you exist.',
   'Ancient people populated the sky with whatever they feared most. So did you.',
+  'You built this. Now live in it.',
+  'These gods won\'t save you. But they\'ll make for better company than nothing.',
+  'The Apocrypha doesn\'t judge your theology. It just names it.',
 ];
 
 // ─── Main export ───────────────────────────────────────────────────────────────

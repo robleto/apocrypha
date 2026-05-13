@@ -73,11 +73,12 @@ function SlotCard({
         </p>
       )}
 
-      {/* Remove button */}
+      {/* Remove button — always visible on touch, hover-revealed on pointer */}
       {deity && onRemove && (
         <button
           onClick={e => { e.stopPropagation(); onRemove(); }}
-          className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-void-800 border border-void-600 text-parchment-muted hover:text-parchment text-xs opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+          aria-label={`Remove ${deity.name}`}
+          className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-void-800 border border-void-600 text-parchment-muted hover:text-parchment focus-visible:text-parchment text-sm leading-none opacity-0 [@media(hover:none)]:opacity-60 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity flex items-center justify-center"
           title={`Remove ${deity.name}`}
         >×</button>
       )}
@@ -131,15 +132,19 @@ function SlotPicker({
       {/* Header */}
       <div className="flex items-start justify-between gap-3 mb-4">
         <div>
-          <p className="text-xs font-mono uppercase tracking-widest mb-1"
-            style={{ color: seat.accent + 'aa' }}>
-            Filling: {seat.role}
+          <p className="text-sm font-body italic mb-1"
+            style={{ color: seat.accent + 'cc' }}>
+            Seating: {seat.role}
           </p>
-          <p className="text-sm text-parchment-muted font-body italic">{seat.desc}</p>
+          <p className="text-sm text-parchment-muted font-body">{seat.desc}</p>
           <p className="text-xs text-parchment-muted/50 font-mono mt-0.5">Classic: {seat.classic}</p>
         </div>
-        <button onClick={onClose} className="text-parchment-muted hover:text-parchment mt-0.5 shrink-0">
-          <X size={16} />
+        <button
+          onClick={onClose}
+          aria-label="Close picker"
+          className="text-parchment-muted hover:text-parchment focus-visible:text-parchment p-2 -m-2 shrink-0"
+        >
+          <X size={18} />
         </button>
       </div>
 
@@ -155,15 +160,19 @@ function SlotPicker({
           className="w-full bg-void-800 border border-void-600 text-parchment placeholder-parchment-muted/40 text-sm rounded-lg pl-8 pr-3 py-2 focus:outline-none focus:border-parchment-muted/40 transition-colors"
         />
         {query && (
-          <button onClick={() => setQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-parchment-muted hover:text-parchment">
-            <X size={12} />
+          <button
+            onClick={() => setQuery('')}
+            aria-label="Clear search"
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 text-parchment-muted hover:text-parchment focus-visible:text-parchment p-1.5"
+          >
+            <X size={14} />
           </button>
         )}
       </div>
 
       {!query && (
-        <p className="text-xs font-mono uppercase tracking-wider text-parchment-muted/60 mb-3">
-          Suggested for this role
+        <p className="text-sm font-body italic text-parchment-muted/70 mb-3">
+          Suggested for this seat
         </p>
       )}
 
@@ -239,8 +248,8 @@ function ReadingPanel({
   return (
     <div className="mt-8 border-t border-void-700/40 pt-8">
       <div className="max-w-2xl">
-        <p className="text-xs font-mono uppercase tracking-[0.25em] text-parchment-muted mb-2">
-          Your Reading · {reading.filledCount} of {reading.totalCount} seats filled
+        <p className="text-sm font-body italic text-parchment-muted mb-2">
+          Your reading · {reading.filledCount} of {reading.totalCount} seats filled
         </p>
         <h2 className="font-display text-3xl text-parchment-light mb-6">{reading.title}</h2>
 
@@ -250,8 +259,8 @@ function ReadingPanel({
             const seat = PANTHEON_SEATS.find(s => s.id === sr.seatId)!;
             return (
               <div key={sr.seatId} className="flex gap-3 items-start">
-                <span className="text-xs font-mono uppercase tracking-widest mt-0.5 shrink-0 w-28 text-right"
-                  style={{ color: seat.accent + 'aa' }}>
+                <span className="text-sm font-body italic mt-0.5 shrink-0 w-32 text-right"
+                  style={{ color: seat.accent + 'cc' }}>
                   {sr.role}
                 </span>
                 <p className="font-body text-sm text-parchment leading-relaxed">{sr.line}</p>
@@ -263,7 +272,7 @@ function ReadingPanel({
         {/* Overall verdict */}
         {reading.filledCount >= 3 && (
           <div className="bg-void-900/60 border border-void-700/40 rounded-xl p-5 mb-6">
-            <p className="text-xs font-mono uppercase tracking-widest text-parchment-muted mb-2">Overall</p>
+            <p className="text-sm font-body italic text-parchment-muted mb-2">The verdict</p>
             <p className="font-body text-base text-parchment leading-relaxed">{reading.overallVerdict}</p>
           </div>
         )}
@@ -275,11 +284,83 @@ function ReadingPanel({
 
         <button
           onClick={onClear}
-          className="text-xs font-mono uppercase tracking-widest text-parchment-muted hover:text-parchment border-b border-transparent hover:border-parchment-muted/40 pb-0.5 transition-colors"
+          className="text-sm font-body italic text-parchment-muted hover:text-parchment border-b border-transparent hover:border-parchment-muted/40 pb-0.5 transition-colors"
         >
-          Clear Pantheon
+          Clear and start over
         </button>
       </div>
+    </div>
+  );
+}
+
+// ─── Live theology signal ───────────────────────────────────────────────────────
+
+function TheologySignal({
+  assignments,
+  deityMap,
+}: {
+  assignments: Record<string, string | null>;
+  deityMap: Map<string, Deity>;
+}) {
+  const filled = Object.values(assignments)
+    .filter((s): s is string => !!s)
+    .map(slug => deityMap.get(slug))
+    .filter((d): d is Deity => !!d);
+
+  if (filled.length === 0) return null;
+
+  const n = filled.length;
+  const cosmicCount = filled.filter(d => ['Cosmic', 'Beyond Comprehension'].includes(d.scale)).length;
+  const deadCount = filled.filter(d => d.statusNorm === 'Dead').length;
+  const evilCount = filled.filter(d => d.alignmentNorm === 'Evil').length;
+  const goodCount = filled.filter(d => d.alignmentNorm === 'Good').length;
+  const mortalCount = filled.filter(d => ['Ascended Mortal', 'Demigod'].includes(d.tier)).length;
+
+  let headline: string;
+  let sub: string;
+
+  if (cosmicCount / n >= 0.5) {
+    headline = "Your gods don't know you exist.";
+    sub = `${cosmicCount} of ${n} are cosmic or beyond comprehension — vast, impersonal, indifferent.`;
+  } else if (deadCount / n >= 0.4) {
+    headline = "You're building a memorial.";
+    sub = `${deadCount} of your gods are dead. The divine has already departed.`;
+  } else if (evilCount / n >= 0.5) {
+    headline = "Your gods are not on your side.";
+    sub = `${evilCount} of ${n} are evil-aligned. Power without benevolence.`;
+  } else if ((goodCount + mortalCount) / n >= 0.6) {
+    headline = "Your gods know your name.";
+    sub = `${goodCount + mortalCount} of ${n} are good-aligned or ascended from mortality. They remember what it is to be human.`;
+  } else {
+    headline = "Your theology is unresolved.";
+    sub = `Mixed scale, alignment, and status. Fill more seats to find out where you land.`;
+  }
+
+  const stats = [
+    { label: 'Cosmic / Beyond', count: cosmicCount, color: '#6B5B7B' },
+    { label: 'Dead', count: deadCount, color: '#8B7D6B' },
+    { label: 'Evil-aligned', count: evilCount, color: '#C0392B' },
+    { label: 'Good-aligned', count: goodCount, color: '#D4AF37' },
+    { label: 'Ascended mortal', count: mortalCount, color: '#3DCB8E' },
+  ].filter(s => s.count > 0);
+
+  return (
+    <div>
+      <p className="text-sm font-body italic text-parchment-muted mb-3">
+        Your theology so far · {n} of 12
+      </p>
+      <p className="font-display text-xl text-parchment-light leading-tight mb-2">{headline}</p>
+      <p className="text-sm text-parchment-muted font-body leading-relaxed mb-4">{sub}</p>
+      {stats.length > 0 && (
+        <div className="space-y-1.5">
+          {stats.map(s => (
+            <div key={s.label} className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: s.color }} />
+              <span className="text-xs font-mono text-parchment-muted">{s.count} {s.label}</span>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -287,7 +368,7 @@ function ReadingPanel({
 // ─── Main component ────────────────────────────────────────────────────────────
 
 export default function PantheonBuilder({ allDeities }: { allDeities: Deity[] }) {
-  const { assignments, assign, unassign, clearAll, ready } = usePantheonSlots();
+  const { assignments, assign, unassign, clearAll, filledCount, ready } = usePantheonSlots();
   const [activeSeatId, setActiveSeatId] = useState<string | null>(null);
 
   const deityMap = useMemo(() => new Map(allDeities.map(d => [d.slug, d])), [allDeities]);
@@ -320,14 +401,15 @@ export default function PantheonBuilder({ allDeities }: { allDeities: Deity[] })
         {/* Header */}
         <header className="mb-8">
           <p className="text-xs uppercase tracking-[0.3em] text-parchment-muted font-mono mb-3">
-            Your Assembly
+            The Council of Twelve
           </p>
           <h1 className="font-display text-4xl sm:text-5xl text-parchment-light mb-3 leading-tight">
-            The Council of Twelve
+            Do your gods know you exist?
           </h1>
           <p className="text-parchment-dark font-body text-lg max-w-xl leading-relaxed">
-            The Greek and Roman pantheons had twelve seats. Each role carries a question.
-            Fill them from the archive — the classics, their reinventions, or something entirely different.
+            The Greeks had twelve who knew your name — opinions, grudges, favorites.
+            Most modern fictional gods don't bother.
+            Fill the seats and see which kind of pantheon you actually believe in.
           </p>
         </header>
 
@@ -352,10 +434,13 @@ export default function PantheonBuilder({ allDeities }: { allDeities: Deity[] })
             </div>
           </div>
 
-          {/* Picker panel — appears when a slot is selected */}
+          {/* Picker panel — bottom sheet on mobile, sticky side panel on desktop */}
           <div className="lg:col-span-2">
             {activeSeat ? (
-              <div className="sticky top-6 bg-void-900/80 border border-void-700/50 rounded-xl p-5 h-[600px] flex flex-col"
+              <div
+                className="fixed inset-x-3 bottom-3 z-30 h-[80vh] shadow-2xl bg-void-900/95 backdrop-blur-sm
+                  lg:sticky lg:left-auto lg:right-auto lg:bottom-auto lg:top-6 lg:z-auto lg:h-[600px] lg:shadow-none lg:bg-void-900/80 lg:backdrop-blur-none
+                  border border-void-700/50 rounded-xl p-5 flex flex-col overflow-hidden"
                 style={{ borderColor: activeSeat.accent + '30' }}>
                 <SlotPicker
                   seat={activeSeat}
@@ -367,18 +452,23 @@ export default function PantheonBuilder({ allDeities }: { allDeities: Deity[] })
               </div>
             ) : (
               <div className="sticky top-6 rounded-xl border border-void-700/30 p-6 bg-void-900/40">
-                <p className="text-xs font-mono uppercase tracking-widest text-parchment-muted mb-3">How it works</p>
-                <ol className="space-y-3 font-body text-sm text-parchment-dark leading-relaxed list-none">
-                  <li><span className="text-parchment-muted font-mono mr-2">01</span>Click any seat to fill it</li>
-                  <li><span className="text-parchment-muted font-mono mr-2">02</span>Choose from suggested gods or search the full archive</li>
-                  <li><span className="text-parchment-muted font-mono mr-2">03</span>Fill three or more to receive your reading</li>
-                  <li><span className="text-parchment-muted font-mono mr-2">04</span>Replace any god at any time</li>
-                </ol>
-                <div className="divider-divine mt-5 mb-4" />
-                <p className="text-xs text-parchment-muted/50 font-body italic leading-relaxed">
-                  Each seat carries the shadow of the classical god it replaces.
-                  Your choices are read in that context.
-                </p>
+                {filledCount > 0 ? (
+                  <TheologySignal assignments={assignments} deityMap={deityMap} />
+                ) : (
+                  <>
+                    <p className="font-display text-lg text-parchment-light mb-4">
+                      How to seat your council
+                    </p>
+                    <ol className="space-y-3 font-body text-sm text-parchment-dark leading-relaxed list-none mb-5">
+                      <li><span className="text-parchment-muted font-mono mr-2">01</span>Click any seat to fill it</li>
+                      <li><span className="text-parchment-muted font-mono mr-2">02</span>Choose from suggested gods or search the archive</li>
+                      <li><span className="text-parchment-muted font-mono mr-2">03</span>Fill three or more to receive your reading</li>
+                    </ol>
+                    <p className="text-xs text-parchment-muted/70 font-body italic leading-relaxed">
+                      There are no wrong answers. Some pantheons are funnier than others.
+                    </p>
+                  </>
+                )}
               </div>
             )}
           </div>
