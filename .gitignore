@@ -3,3 +3,12 @@ node_modules/
 .env
 .env.local
 .DS_Store
+
+# IDE local-history snapshots (contain autosaved copies of .env.local)
+.history/
+
+# TypeScript incremental build cache
+tsconfig.tsbuildinfo
+
+# Netlify CLI state
+.netlify/
