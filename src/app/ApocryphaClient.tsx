@@ -1,14 +1,13 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import Link from 'next/link';
 import type { Deity, FilterState } from '@/lib/types';
 import { TIER_GROUPS } from '@/lib/types';
 import StarField from '@/components/StarField';
 import FilterBar from '@/components/FilterBar';
 import DeityCard from '@/components/DeityCard';
 import DeityModal from '@/components/DeityModal';
-import HeroPanel from '@/components/HeroPanel';
+import HeroCarousel from '@/components/HeroCarousel';
 
 const DEFAULT_FILTERS: FilterState = {
   search: '',
@@ -86,9 +85,9 @@ export default function ApocryphaClient({
     <div className="relative min-h-screen bg-void-gradient">
       <StarField />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Header */}
-        <header className="text-center mb-12">
+      {/* Header — contained */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10">
+        <header className="text-center">
           <p className="text-xs uppercase tracking-[0.3em] text-parchment-muted font-mono mb-4">
             The Archive of Fictional Deities
           </p>
@@ -99,24 +98,16 @@ export default function ApocryphaClient({
             A compendium of gods, cosmic entities, and divine beings from across all fiction —
             literature, film, games, and mythology.
           </p>
-          <div className="flex flex-wrap justify-center gap-6 mt-6 mb-2">
-            {[
-              { href: '/timeline',   label: 'Divine Timeline' },
-              { href: '/rankings',   label: 'Power Rankings' },
-              { href: '/contrast',   label: 'Then & Now' },
-              { href: '/archetypes', label: 'Archetypes' },
-            ].map(({ href, label }) => (
-              <Link key={href} href={href} className="text-xs font-mono uppercase tracking-widest text-parchment-muted hover:text-parchment transition-colors border-b border-transparent hover:border-parchment-muted/40 pb-0.5">
-                {label}
-              </Link>
-            ))}
-          </div>
-          <div className="divider-divine mt-6 mx-auto max-w-md" />
         </header>
+      </div>
 
-        {/* Hero */}
-        <HeroPanel />
+      {/* Hero carousel — contained to match the grid */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+        <HeroCarousel />
+      </div>
 
+      {/* Rest of homepage — contained */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
         {/* Filters */}
         <FilterBar
           filters={filters}
